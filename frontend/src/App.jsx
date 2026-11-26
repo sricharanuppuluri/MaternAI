@@ -37,7 +37,7 @@ export default function App() {
     setLang(newLang);
     try {
       localStorage.setItem('maternai_lang', newLang);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const [isSOSOpen, setIsSOSOpen] = useState(false);

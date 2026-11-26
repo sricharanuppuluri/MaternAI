@@ -198,3 +198,67 @@ export async function fetchTodayMotherDiet(motherId) {
   return res.json();
 }
 
+// ============================================================================
+// eSanjeevani Teleconsultation APIs
+// ============================================================================
+
+export async function fetchESanjeevaniDoctors(specialty = null) {
+  const params = new URLSearchParams();
+  if (specialty) params.append("specialty", specialty);
+  const res = await fetch(`${API_BASE}/esanjeevani/doctors?${params.toString()}`);
+  if (!res.ok) throw new Error("Failed to fetch on-duty gynecologists");
+  return res.json();
+}
+
+export async function fetchMotherConsultations(motherId) {
+  const res = await fetch(`${API_BASE}/esanjeevani/consultations/mother/${motherId}`);
+  if (!res.ok) throw new Error("Failed to fetch eSanjeevani consultations");
+  return res.json();
+}
+
+export async function fetchConsultationDetails(consultationId) {
+  const res = await fetch(`${API_BASE}/esanjeevani/consultations/${consultationId}`);
+  if (!res.ok) throw new Error("Failed to fetch consultation details");
+  return res.json();
+}
+
+export async function createConsultation(consultationData) {
+  const res = await fetch(`${API_BASE}/esanjeevani/consultations`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(consultationData),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.detail || "Failed to initiate eSanjeevani consultation");
+  }
+  return res.json();
+}
+
+export async function joinConsultation(consultationId) {
+  const res = await fetch(`${API_BASE}/esanjeevani/consultations/${consultationId}/join`, {
+    method: "POST",
+  });
+  if (!res.ok) throw new Error("Failed to join teleconsultation session");
+  return res.json();
+}
+
+export async function completeConsultation(consultationId, completionData = {}) {
+  const res = await fetch(`${API_BASE}/esanjeevani/consultations/${consultationId}/complete`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(completionData),
+  });
+  if (!res.ok) throw new Error("Failed to complete consultation");
+  return res.json();
+}
+
+export async function cancelConsultation(consultationId) {
+  const res = await fetch(`${API_BASE}/esanjeevani/consultations/${consultationId}/cancel`, {
+    method: "POST",
+  });
+  if (!res.ok) throw new Error("Failed to cancel consultation");
+  return res.json();
+}
+
+

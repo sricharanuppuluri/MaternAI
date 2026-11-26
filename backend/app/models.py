@@ -45,6 +45,7 @@ class Mother(Base):
     kick_logs = relationship("KickLog", back_populates="mother", cascade="all, delete-orphan")
     alerts = relationship("EmergencyAlert", back_populates="mother", cascade="all, delete-orphan")
     diet_logs = relationship("DailyDietLog", back_populates="mother", cascade="all, delete-orphan")
+    esanjeevani_consultations = relationship("ESanjeevaniConsultation", back_populates="mother", cascade="all, delete-orphan")
 
 class DailyDietLog(Base):
     __tablename__ = "daily_diet_logs"
@@ -121,3 +122,49 @@ class EmergencyAlert(Base):
 
     mother = relationship("Mother", back_populates="alerts")
     asha_worker = relationship("ASHAWorker", back_populates="alerts")
+
+class ESanjeevaniDoctor(Base):
+    __tablename__ = "esanjeevani_doctors"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), nullable=False)
+    qualification = Column(String(100), nullable=False)
+    specialty = Column(String(100), nullable=False)
+    registration_no = Column(String(50), default="MCI-48192-MOHFW")
+    hospital_hub = Column(String(150), default="District Telemedicine Hub & Maternity Center")
+    languages = Column(String(100), default="Hindi, English")
+    rating = Column(Float, default=4.9)
+    experience_years = Column(Integer, default=12)
+    is_online = Column(Boolean, default=True)
+    status = Column(String(20), default="AVAILABLE")  # AVAILABLE, BUSY, OFFLINE
+    active_queue_count = Column(Integer, default=1)
+    avatar_initials = Column(String(10), default="DR")
+    consultations_completed = Column(Integer, default=1250)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    consultations = relationship("ESanjeevaniConsultation", back_populates="doctor")
+
+class ESanjeevaniConsultation(Base):
+    __tablename__ = "esanjeevani_consultations"
+
+    id = Column(Integer, primary_key=True, index=True)
+    token_number = Column(String(50), unique=True, index=True, nullable=False)
+    mother_id = Column(Integer, ForeignKey("mothers.id"), nullable=False)
+    doctor_id = Column(Integer, ForeignKey("esanjeevani_doctors.id"), nullable=True)
+    consultation_type = Column(String(50), default="INSTANT_OPD") # INSTANT_OPD, SCHEDULED_OPD, HIGH_RISK_REFERRAL
+    status = Column(String(20), default="WAITING") # WAITING, IN_PROGRESS, COMPLETED, CANCELLED
+    patient_chief_complaint = Column(Text, default="")
+    gestational_age_weeks = Column(Integer, default=24)
+    clinical_summary = Column(Text, default="")
+    doctor_diagnosis = Column(Text, default="")
+    doctor_notes = Column(Text, default="")
+    prescription_medications = Column(Text, default="")
+    dietary_lifestyle_advice = Column(Text, default="")
+    next_followup_date = Column(String(20), default="")
+    meeting_room_id = Column(String(50), default="")
+    scheduled_at = Column(String(50), default="")
+    created_at = Column(DateTime, default=datetime.utcnow)
+    completed_at = Column(DateTime, nullable=True)
+
+    mother = relationship("Mother", back_populates="esanjeevani_consultations")
+    doctor = relationship("ESanjeevaniDoctor", back_populates="consultations")

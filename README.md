@@ -11,6 +11,7 @@ MaternAI is an AI-powered maternal healthcare platform connecting ASHA (Accredit
 - **Features**:
   - 🤰 Mother Profile & Trimester ANC Tracking
   - 🩺 ASHA Worker High-Risk Triage Dashboard
+  - 🏥 eSanjeevani National Maternal Teleconsultation (MoHFW) — Direct Video & Audio OPD with Specialist Gynecologists & Digital Prescriptions
   - 🚨 Emergency SOS & Alert Notification System
   - 💬 Multilingual AI Maternal Care Companion
   - 👣 Kick Counter & Daily Symptom Logging

@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Baby, Calendar, Heart, Shield, Sparkles, Pill, AlertTriangle, 
+import {
+  Baby, Calendar, Heart, Shield, Sparkles, Pill, AlertTriangle,
   CheckCircle2, Clock, Phone, ChevronRight, Activity, Mic, MicOff,
   Apple, ShieldAlert, PhoneCall, HeartPulse, Stethoscope, AlertOctagon, HelpCircle,
-  Volume2, AlertCircle, ShieldCheck, Printer, Share2, VolumeX, Wifi, WifiOff, Award, Utensils
+  Volume2, AlertCircle, ShieldCheck, Printer, Share2, VolumeX, Wifi, WifiOff, Award, Utensils, Video
 } from 'lucide-react';
 import { translations } from '../translations/translations';
 import RiskBadge from '../components/RiskBadge';
@@ -16,6 +16,7 @@ import NewbornTrackerModal from '../components/NewbornTrackerModal';
 import CareStreaksCard from '../components/CareStreaksCard';
 import FamilyShareModal from '../components/FamilyShareModal';
 import DailyMealTracker from '../components/DailyMealTracker';
+import ESanjeevaniPortal from '../components/ESanjeevaniPortal';
 import { fetchMothers, updateTablets, fetchMotherVisits, predictHealthRisk } from '../services/api';
 import { speakText, stopSpeaking } from '../services/speech';
 import { isOnline, subscribeNetworkEvents } from '../services/offlineSync';
@@ -165,7 +166,7 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
   useEffect(() => {
     const unsub = subscribeNetworkEvents(
       (status) => setIsOnlineState(status),
-      () => {}
+      () => { }
     );
     return () => unsub();
   }, []);
@@ -254,7 +255,7 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
 
     if (isListening) {
       if (recognitionRef.current) {
-        try { recognitionRef.current.stop(); } catch (e) {}
+        try { recognitionRef.current.stop(); } catch (e) { }
       }
       setIsListening(false);
       setVoiceStatus('idle');
@@ -264,7 +265,7 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
     setVoiceError('');
 
     if (!SpeechRecognition) {
-      setVoiceError(lang === 'hi' 
+      setVoiceError(lang === 'hi'
         ? "इस ब्राउज़र में स्पीच रिकग्निशन समर्थित नहीं है। कृपया नीचे दिए गए त्वरित वॉयस सुझावों पर टैप करें।"
         : "Live speech recognition is not supported in this browser. Please tap any quick spoken suggestion below or type.");
       setVoiceStatus('error');
@@ -302,11 +303,11 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
         console.warn('Speech recognition error event:', event.error);
         setIsListening(false);
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          setVoiceError(lang === 'hi' 
+          setVoiceError(lang === 'hi'
             ? "माइक्रोफ़ोन अनुमति अस्वीकृत। कृपया ब्राउज़र में माइक की अनुमति दें या नीचे त्वरित लक्षण चुनें।"
             : "Microphone permission denied. Allow mic access in your browser or tap any spoken preset below.");
         } else if (event.error === 'no-speech') {
-          setVoiceError(lang === 'hi' 
+          setVoiceError(lang === 'hi'
             ? "कोई आवाज़ नहीं सुनी गई। कृपया माइक के पास बोलें या सुझाव चुनें।"
             : "No speech detected. Please speak closer to your mic or tap a preset.");
         } else if (event.error === 'network') {
@@ -327,8 +328,8 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
     } catch (e) {
       console.error("Speech recognition start error:", e);
       setIsListening(false);
-      setVoiceError(lang === 'hi' 
-        ? "माइक्रोफ़ोन शुरू नहीं हो सका। कृपया नीचे दिए गए त्वरित लक्षणों का उपयोग करें।" 
+      setVoiceError(lang === 'hi'
+        ? "माइक्रोफ़ोन शुरू नहीं हो सका। कृपया नीचे दिए गए त्वरित लक्षणों का उपयोग करें।"
         : "Could not activate microphone. Please tap the quick spoken presets below.");
       setVoiceStatus('error');
     }
@@ -367,7 +368,7 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
 
   // Find closest milestone
   const milestoneKeys = [12, 16, 20, 24, 28, 32, 36, 38];
-  const closestWeek = milestoneKeys.reduce((prev, curr) => 
+  const closestWeek = milestoneKeys.reduce((prev, curr) =>
     Math.abs(curr - gestationalWeeks) < Math.abs(prev - gestationalWeeks) ? curr : prev
   );
   const [activeTab, setActiveTabState] = useState(() => {
@@ -382,7 +383,7 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
     setActiveTabState(tab);
     try {
       sessionStorage.setItem('maternai_mother_tab', tab);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const rawMilestone = WEEKLY_MILESTONES[closestWeek] || WEEKLY_MILESTONES[24];
@@ -467,7 +468,7 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
 
               {/* Right Status & Action Pill */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <div 
+                <div
                   onClick={() => setIsXAIModalOpen(true)}
                   style={{
                     background: activeMother.risk_level === 'HIGH' ? '#fef2f2' : (activeMother.risk_level === 'MODERATE' ? '#fffbeb' : '#f0fdf4'),
@@ -577,6 +578,27 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
                   <Utensils size={16} color="#e11d48" />
                   <span>{lang === 'hi' ? "दैनिक आहार" : "Daily Diet"}</span>
                 </button>
+
+                <button
+                  className="btn btn-secondary"
+                  onClick={() => setActiveTab('esanjeevani')}
+                  style={{
+                    padding: '0.6rem 0.95rem',
+                    fontSize: '0.84rem',
+                    fontWeight: '800',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    borderColor: '#a7f3d0',
+                    background: activeTab === 'esanjeevani' ? '#ecfdf5' : 'white',
+                    color: '#065f46',
+                    boxShadow: '0 2px 8px rgba(5, 150, 105, 0.15)'
+                  }}
+                  title="Consult Specialist Gynecologist on eSanjeevani OPD"
+                >
+                  <Video size={16} color="#059669" />
+                  <span>{lang === 'hi' ? "ई-संजीवनी डॉक्टर" : "eSanjeevani OPD"}</span>
+                </button>
               </div>
             </div>
 
@@ -619,6 +641,31 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
             >
               <Mic size={16} />
               <span>{lang === 'hi' ? "आवाज लक्षण सहायक" : "Voice Symptom Assistant"}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`nav-tab-pill ${activeTab === 'esanjeevani' ? 'active' : ''}`}
+              onClick={() => setActiveTab('esanjeevani')}
+              style={{
+                color: activeTab === 'esanjeevani' ? '#065f46' : undefined,
+                background: activeTab === 'esanjeevani' ? '#ecfdf5' : undefined,
+                border: activeTab === 'esanjeevani' ? '1px solid #a7f3d0' : undefined
+              }}
+            >
+              <Video size={16} color="#059669" />
+              <span>{lang === 'hi' ? "ई-संजीवनी डॉक्टर" : "eSanjeevani OPD"}</span>
+              <span style={{
+                background: '#059669',
+                color: 'white',
+                fontSize: '0.62rem',
+                fontWeight: '800',
+                padding: '1px 5px',
+                borderRadius: '6px',
+                marginLeft: '2px'
+              }}>
+                {lang === 'hi' ? 'लाइव' : 'LIVE'}
+              </span>
             </button>
 
             <button
@@ -826,6 +873,31 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
                     <span>{lang === 'hi' ? "वॉयस असिस्टेंट खोलें →" : "Open Voice Assistant →"}</span>
                   </button>
                 </div>
+
+                {/* eSanjeevani Teleconsultation Card */}
+                <div className="modern-section-card" style={{ background: 'linear-gradient(135deg, #ecfdf5, #d1fae5)', borderColor: '#a7f3d0' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                    <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#059669', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Video size={18} />
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: '800', fontSize: '0.95rem', color: '#065f46' }}>
+                        {lang === 'hi' ? "ई-संजीवनी डॉक्टर से बात करें" : "Talk to a Gynecologist"}
+                      </div>
+                      <div style={{ fontSize: '0.75rem', color: '#047857' }}>
+                        {lang === 'hi' ? "निःशुल्क वीडियो व ऑडियो परामर्श (MoHFW)" : "Free MoHFW Video & Audio Teleconsultation"}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => setActiveTab('esanjeevani')}
+                    style={{ background: '#059669', color: 'white', width: '100%', fontSize: '0.82rem', padding: '0.6rem', fontWeight: '700' }}
+                  >
+                    <span>{lang === 'hi' ? "डॉक्टर से जुड़ें (eSanjeevani) →" : "Connect with Gynecologist →"}</span>
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -950,13 +1022,13 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
                 )}
 
                 <div style={{ fontWeight: '800', fontSize: '1rem', color: isListening ? '#dc2626' : '#1e293b' }}>
-                  {isListening 
-                    ? (lang === 'hi' ? "सुन रहा है... अपने लक्षण बताएं (रोकने के लिए दोबारा टैप करें)" : "Listening... Speak your symptoms clearly (Tap to Stop)") 
+                  {isListening
+                    ? (lang === 'hi' ? "सुन रहा है... अपने लक्षण बताएं (रोकने के लिए दोबारा टैप करें)" : "Listening... Speak your symptoms clearly (Tap to Stop)")
                     : (lang === 'hi' ? "माइक दबाकर लक्षण बोलें" : "Tap Microphone to Speak Symptoms")}
                 </div>
                 <p style={{ color: '#64748b', fontSize: '0.82rem', marginTop: '0.25rem' }}>
-                  {voiceLang === 'hi-IN' 
-                    ? 'उदा: "तेज सिरदर्द, धुंधला दिखना और चक्कर आना"' 
+                  {voiceLang === 'hi-IN'
+                    ? 'उदा: "तेज सिरदर्द, धुंधला दिखना और चक्कर आना"'
                     : 'e.g., "Severe headache, swollen feet and blurred vision"'}
                 </p>
               </div>
@@ -1073,7 +1145,7 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
           {activeTab === 'daily' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               {/* Daily Meal & Food Intake Tracker (Breakfast, Lunch, Dinner) */}
-              <DailyMealTracker 
+              <DailyMealTracker
                 motherId={activeMother?.id}
                 gestationalWeeks={gestationalWeeks}
                 lang={lang}
@@ -1084,130 +1156,130 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
                 {/* Medicine Reminders */}
                 <div className="modern-section-card">
                   <div className="modern-card-header">
-                  <div className="modern-card-title">
-                    <Pill size={18} color="#b45309" />
-                    <span>{lang === 'hi' ? "दैनिक दवा एवं पूरक" : "Daily Medication Tracker"}</span>
+                    <div className="modern-card-title">
+                      <Pill size={18} color="#b45309" />
+                      <span>{lang === 'hi' ? "दैनिक दवा एवं पूरक" : "Daily Medication Tracker"}</span>
+                    </div>
+                    <span className="subtle-badge emerald">92% Compliance</span>
                   </div>
-                  <span className="subtle-badge emerald">92% Compliance</span>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                    {/* IFA */}
+                    <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: '14px', padding: '1.15rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
+                        <div>
+                          <strong style={{ fontSize: '1.05rem', color: '#e11d48' }}>Iron Folic Acid (IFA - Red)</strong>
+                          <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.15rem' }}>Morning 10:00 AM • Take with lemon water</div>
+                        </div>
+                        <div style={{ textAlign: 'right' }}>
+                          <span style={{ fontSize: '1.4rem', fontWeight: '800', color: '#e11d48' }}>{activeMother.ifa_tablets_taken}</span>
+                          <span style={{ fontSize: '0.78rem', color: '#64748b' }}> / 180</span>
+                        </div>
+                      </div>
+                      <button
+                        className="btn"
+                        style={{ width: '100%', background: medicines.ifa ? '#16a34a' : 'white', color: medicines.ifa ? 'white' : '#e11d48', border: '1px solid #f43f5e', fontSize: '0.85rem', padding: '0.55rem', fontWeight: '700' }}
+                        onClick={() => handleTakeTablet('ifa')}
+                      >
+                        <CheckCircle2 size={16} />
+                        <span>{medicines.ifa ? "Taken Today ✓" : "+ Mark 1 IFA Tablet Taken"}</span>
+                      </button>
+                    </div>
+
+                    {/* Calcium */}
+                    <div style={{ background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '14px', padding: '1.15rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
+                        <div>
+                          <strong style={{ fontSize: '1.05rem', color: '#0284c7' }}>Calcium Tablet (White)</strong>
+                          <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.15rem' }}>Afternoon 2:00 PM • After lunch</div>
+                        </div>
+                        <div style={{ textAlign: 'right' }}>
+                          <span style={{ fontSize: '1.4rem', fontWeight: '800', color: '#0284c7' }}>{activeMother.calcium_tablets_taken}</span>
+                          <span style={{ fontSize: '0.78rem', color: '#64748b' }}> / 180</span>
+                        </div>
+                      </div>
+                      <button
+                        className="btn"
+                        style={{ width: '100%', background: medicines.calcium ? '#16a34a' : 'white', color: medicines.calcium ? 'white' : '#0284c7', border: '1px solid #38bdf8', fontSize: '0.85rem', padding: '0.55rem', fontWeight: '700' }}
+                        onClick={() => handleTakeTablet('calcium')}
+                      >
+                        <CheckCircle2 size={16} />
+                        <span>{medicines.calcium ? "Taken Today ✓" : "+ Mark 1 Calcium Tablet Taken"}</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                  {/* IFA */}
-                  <div style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: '14px', padding: '1.15rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
-                      <div>
-                        <strong style={{ fontSize: '1.05rem', color: '#e11d48' }}>Iron Folic Acid (IFA - Red)</strong>
-                        <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.15rem' }}>Morning 10:00 AM • Take with lemon water</div>
-                      </div>
-                      <div style={{ textAlign: 'right' }}>
-                        <span style={{ fontSize: '1.4rem', fontWeight: '800', color: '#e11d48' }}>{activeMother.ifa_tablets_taken}</span>
-                        <span style={{ fontSize: '0.78rem', color: '#64748b' }}> / 180</span>
-                      </div>
-                    </div>
-                    <button
-                      className="btn"
-                      style={{ width: '100%', background: medicines.ifa ? '#16a34a' : 'white', color: medicines.ifa ? 'white' : '#e11d48', border: '1px solid #f43f5e', fontSize: '0.85rem', padding: '0.55rem', fontWeight: '700' }}
-                      onClick={() => handleTakeTablet('ifa')}
-                    >
-                      <CheckCircle2 size={16} />
-                      <span>{medicines.ifa ? "Taken Today ✓" : "+ Mark 1 IFA Tablet Taken"}</span>
-                    </button>
-                  </div>
-
-                  {/* Calcium */}
-                  <div style={{ background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '14px', padding: '1.15rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.6rem' }}>
-                      <div>
-                        <strong style={{ fontSize: '1.05rem', color: '#0284c7' }}>Calcium Tablet (White)</strong>
-                        <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.15rem' }}>Afternoon 2:00 PM • After lunch</div>
-                      </div>
-                      <div style={{ textAlign: 'right' }}>
-                        <span style={{ fontSize: '1.4rem', fontWeight: '800', color: '#0284c7' }}>{activeMother.calcium_tablets_taken}</span>
-                        <span style={{ fontSize: '0.78rem', color: '#64748b' }}> / 180</span>
-                      </div>
-                    </div>
-                    <button
-                      className="btn"
-                      style={{ width: '100%', background: medicines.calcium ? '#16a34a' : 'white', color: medicines.calcium ? 'white' : '#0284c7', border: '1px solid #38bdf8', fontSize: '0.85rem', padding: '0.55rem', fontWeight: '700' }}
-                      onClick={() => handleTakeTablet('calcium')}
-                    >
-                      <CheckCircle2 size={16} />
-                      <span>{medicines.calcium ? "Taken Today ✓" : "+ Mark 1 Calcium Tablet Taken"}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Trimester Nutrition Roadmap */}
-              {(() => {
-                const rawNutrition = TRIMESTER_NUTRITION[nutritionTab] || TRIMESTER_NUTRITION[2];
-                const nutritionData = rawNutrition[lang] || rawNutrition.en || rawNutrition;
-                return (
-                  <div className="modern-section-card">
-                    <div className="modern-card-header">
-                      <div className="modern-card-title">
-                        <Apple size={18} color="#15803d" />
-                        <span>{lang === 'hi' ? "त्रैमासिक पोषण मार्गदर्शन" : "Trimester Nutrition Guidance"}</span>
-                      </div>
-                      <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const speechText = lang === 'hi'
-                              ? `${nutritionData.title}। मुख्य लक्ष्य: ${nutritionData.focus}। अनुशंसित आहार: ${nutritionData.recommended.map(r => r.name + ', ' + r.desc).join('। ')}। क्या न खाएं: ${nutritionData.avoid}`
-                              : `${nutritionData.title}. Focus: ${nutritionData.focus}. Recommended foods: ${nutritionData.recommended.map(r => r.name + ' - ' + r.desc).join('. ')}. Avoid: ${nutritionData.avoid}`;
-                            toggleSpeechSection('nutrition', speechText);
-                          }}
-                          className="subtle-badge emerald"
-                          style={{ cursor: 'pointer', border: 'none', display: 'flex', alignItems: 'center', gap: '4px', padding: '4px 8px' }}
-                          title={lang === 'hi' ? "पोषण सलाह सुनें" : "Listen in Audio"}
-                        >
-                          {speakingSection === 'nutrition' ? <VolumeX size={13} /> : <Volume2 size={13} />}
-                          <span>{speakingSection === 'nutrition' ? (lang === 'hi' ? 'रोकें' : 'Stop') : (lang === 'hi' ? 'सुनें' : 'Listen')}</span>
-                        </button>
-                        {[1, 2, 3].map((num) => (
+                {/* Trimester Nutrition Roadmap */}
+                {(() => {
+                  const rawNutrition = TRIMESTER_NUTRITION[nutritionTab] || TRIMESTER_NUTRITION[2];
+                  const nutritionData = rawNutrition[lang] || rawNutrition.en || rawNutrition;
+                  return (
+                    <div className="modern-section-card">
+                      <div className="modern-card-header">
+                        <div className="modern-card-title">
+                          <Apple size={18} color="#15803d" />
+                          <span>{lang === 'hi' ? "त्रैमासिक पोषण मार्गदर्शन" : "Trimester Nutrition Guidance"}</span>
+                        </div>
+                        <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
                           <button
-                            key={num}
-                            onClick={() => setNutritionTab(num)}
-                            style={{
-                              padding: '0.35rem 0.75rem',
-                              borderRadius: '8px',
-                              border: 'none',
-                              fontWeight: '700',
-                              fontSize: '0.78rem',
-                              cursor: 'pointer',
-                              background: nutritionTab === num ? '#15803d' : '#f1f5f9',
-                              color: nutritionTab === num ? 'white' : '#475569'
+                            type="button"
+                            onClick={() => {
+                              const speechText = lang === 'hi'
+                                ? `${nutritionData.title}। मुख्य लक्ष्य: ${nutritionData.focus}। अनुशंसित आहार: ${nutritionData.recommended.map(r => r.name + ', ' + r.desc).join('। ')}। क्या न खाएं: ${nutritionData.avoid}`
+                                : `${nutritionData.title}. Focus: ${nutritionData.focus}. Recommended foods: ${nutritionData.recommended.map(r => r.name + ' - ' + r.desc).join('. ')}. Avoid: ${nutritionData.avoid}`;
+                              toggleSpeechSection('nutrition', speechText);
                             }}
+                            className="subtle-badge emerald"
+                            style={{ cursor: 'pointer', border: 'none', display: 'flex', alignItems: 'center', gap: '4px', padding: '4px 8px' }}
+                            title={lang === 'hi' ? "पोषण सलाह सुनें" : "Listen in Audio"}
                           >
-                            T{num}
+                            {speakingSection === 'nutrition' ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                            <span>{speakingSection === 'nutrition' ? (lang === 'hi' ? 'रोकें' : 'Stop') : (lang === 'hi' ? 'सुनें' : 'Listen')}</span>
                           </button>
+                          {[1, 2, 3].map((num) => (
+                            <button
+                              key={num}
+                              onClick={() => setNutritionTab(num)}
+                              style={{
+                                padding: '0.35rem 0.75rem',
+                                borderRadius: '8px',
+                                border: 'none',
+                                fontWeight: '700',
+                                fontSize: '0.78rem',
+                                cursor: 'pointer',
+                                background: nutritionTab === num ? '#15803d' : '#f1f5f9',
+                                color: nutritionTab === num ? 'white' : '#475569'
+                              }}
+                            >
+                              T{num}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div style={{ fontWeight: '800', fontSize: '1rem', color: '#166534', marginBottom: '0.2rem' }}>
+                        {nutritionData.title}
+                      </div>
+                      <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '0.85rem' }}>
+                        {lang === 'hi' ? "मुख्य लक्ष्य: " : "Target: "}<strong>{nutritionData.focus}</strong>
+                      </div>
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.85rem' }}>
+                        {nutritionData.recommended.map((item, idx) => (
+                          <div key={idx} style={{ background: '#f8fafc', padding: '0.75rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                            <strong style={{ color: '#15803d', fontSize: '0.84rem' }}>✓ {item.name}</strong>
+                            <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '0.15rem' }}>{item.desc}</div>
+                          </div>
                         ))}
                       </div>
-                    </div>
 
-                    <div style={{ fontWeight: '800', fontSize: '1rem', color: '#166534', marginBottom: '0.2rem' }}>
-                      {nutritionData.title}
+                      <div style={{ background: '#fee2e2', borderRadius: '10px', padding: '0.65rem 0.85rem', fontSize: '0.78rem', color: '#991b1b' }}>
+                        <strong>⚠️ {lang === 'hi' ? "परहेज करें:" : "Avoid:"}</strong> {nutritionData.avoid}
+                      </div>
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '0.85rem' }}>
-                      {lang === 'hi' ? "मुख्य लक्ष्य: " : "Target: "}<strong>{nutritionData.focus}</strong>
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.85rem' }}>
-                      {nutritionData.recommended.map((item, idx) => (
-                        <div key={idx} style={{ background: '#f8fafc', padding: '0.75rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                          <strong style={{ color: '#15803d', fontSize: '0.84rem' }}>✓ {item.name}</strong>
-                          <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '0.15rem' }}>{item.desc}</div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div style={{ background: '#fee2e2', borderRadius: '10px', padding: '0.65rem 0.85rem', fontSize: '0.78rem', color: '#991b1b' }}>
-                      <strong>⚠️ {lang === 'hi' ? "परहेज करें:" : "Avoid:"}</strong> {nutritionData.avoid}
-                    </div>
-                  </div>
-                );
-              })()}
+                  );
+                })()}
               </div>
             </div>
           )}
@@ -1231,7 +1303,18 @@ export default function MotherPortal({ lang = 'en', onOpenSOS, currentUser }) {
           )}
 
           {/* =================================================================
-              8. TAB 6: EMERGENCY HELP & CONTACTS DIRECTORY
+              8. TAB: eSANJEEVANI TELECONSULTATION PORTAL (MoHFW Gynecologists)
+             ================================================================= */}
+          {activeTab === 'esanjeevani' && (
+            <ESanjeevaniPortal
+              activeMother={activeMother}
+              lang={lang}
+              onOpenSOS={onOpenSOS}
+            />
+          )}
+
+          {/* =================================================================
+              9. TAB 6: EMERGENCY HELP & CONTACTS DIRECTORY
              ================================================================= */}
           {activeTab === 'emergency' && (
             <div style={{ maxWidth: '840px', margin: '0 auto' }}>

@@ -2,14 +2,14 @@ import React from 'react';
 import { HeartHandshake, Baby, Stethoscope, AlertCircle, Globe, LogOut, User } from 'lucide-react';
 import { translations } from '../translations/translations';
 
-export default function Navbar({ 
-  currentUser, 
-  userRole, 
-  onLogout, 
-  lang, 
-  setLang, 
-  onOpenSOS, 
-  alertCount = 0 
+export default function Navbar({
+  currentUser,
+  userRole,
+  onLogout,
+  lang,
+  setLang,
+  onOpenSOS,
+  alertCount = 0
 }) {
   const t = translations[lang] || translations.en;
 

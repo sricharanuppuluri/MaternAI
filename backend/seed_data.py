@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from app.database import SessionLocal, engine, Base
-from app.models import ASHAWorker, Mother, ANCVisit, EmergencyAlert, KickLog
+from app.models import ASHAWorker, Mother, ANCVisit, EmergencyAlert, KickLog, ESanjeevaniDoctor, ESanjeevaniConsultation
 
 def seed():
     Base.metadata.create_all(bind=engine)
@@ -20,6 +20,8 @@ def seed():
     db.query(EmergencyAlert).delete()
     db.query(KickLog).delete()
     db.query(ANCVisit).delete()
+    db.query(ESanjeevaniConsultation).delete()
+    db.query(ESanjeevaniDoctor).delete()
     db.query(Mother).delete()
     db.query(ASHAWorker).delete()
     db.commit()
@@ -261,6 +263,113 @@ def seed():
         status="ACTIVE"
     )
     db.add(alert1)
+
+    print("Seeding eSanjeevani Doctors & Teleconsultations...")
+    doc1 = ESanjeevaniDoctor(
+        name="Dr. Sneha Kulkarni",
+        qualification="MBBS, MS (Obstetrics & Gynecology), DGO",
+        specialty="Senior Obstetrician & High-Risk Pregnancy Specialist",
+        registration_no="MCI-48192-MOHFW",
+        hospital_hub="District Telemedicine Hub, Rangareddy",
+        languages="Hindi, Telugu, English",
+        rating=4.9,
+        experience_years=14,
+        is_online=True,
+        status="AVAILABLE",
+        active_queue_count=1,
+        avatar_initials="SK",
+        consultations_completed=1640
+    )
+    doc2 = ESanjeevaniDoctor(
+        name="Dr. Rajeshwar Varma",
+        qualification="MBBS, MD (OB-GYN), Fellowship in Fetal Medicine",
+        specialty="Fetal Medicine & Gestational Hypertension Specialist",
+        registration_no="MCI-39012-MOHFW",
+        hospital_hub="AIIMS Telemedicine Center & Maternal Hub",
+        languages="Hindi, English, Urdu",
+        rating=4.8,
+        experience_years=16,
+        is_online=True,
+        status="AVAILABLE",
+        active_queue_count=2,
+        avatar_initials="RV",
+        consultations_completed=2100
+    )
+    doc3 = ESanjeevaniDoctor(
+        name="Dr. Priya Ananth",
+        qualification="MBBS, DGO, DNB (Obstetrics & Gynecology)",
+        specialty="Rural Maternal Health & Nutrition Specialist",
+        registration_no="MCI-51820-MOHFW",
+        hospital_hub="Telangana State eSanjeevani Hub, Hyderabad",
+        languages="Hindi, English, Telugu, Kannada",
+        rating=4.9,
+        experience_years=11,
+        is_online=True,
+        status="AVAILABLE",
+        active_queue_count=0,
+        avatar_initials="PA",
+        consultations_completed=980
+    )
+    doc4 = ESanjeevaniDoctor(
+        name="Dr. Farhana Begum",
+        qualification="MBBS, MS (OB-GYN)",
+        specialty="Obstetrician & Maternal Anemia Specialist",
+        registration_no="MCI-44211-MOHFW",
+        hospital_hub="Sub-District Hospital Maternity Tele-Desk",
+        languages="Hindi, Telugu, English",
+        rating=4.8,
+        experience_years=13,
+        is_online=True,
+        status="AVAILABLE",
+        active_queue_count=1,
+        avatar_initials="FB",
+        consultations_completed=1420
+    )
+    db.add_all([doc1, doc2, doc3, doc4])
+    db.commit()
+    db.refresh(doc1)
+    db.refresh(doc2)
+
+    # Seed a completed teleconsultation record for High-Risk Mother Pooja Patel (m2)
+    cons1 = ESanjeevaniConsultation(
+        token_number="ESAN-2026-4019",
+        mother_id=m2.id,
+        doctor_id=doc1.id,
+        consultation_type="HIGH_RISK_REFERRAL",
+        status="COMPLETED",
+        patient_chief_complaint="Elevated BP (148/96), Mild visual blurring and bilateral hand swelling at 32 weeks.",
+        gestational_age_weeks=32,
+        clinical_summary="Gravida 2, Parity 1. BP 148/96 mmHg, Urine Protein 2+, Hb 10.4 g/dL. Referred by ASHA Sunita Devi.",
+        doctor_diagnosis="Gestational Hypertension with Impending Preeclampsia (Class II)",
+        doctor_notes="Patient reviewed via eSanjeevani video OPD. Advised strict blood pressure monitoring twice daily. Emergency red flags explained to patient and spouse.",
+        prescription_medications="1. Tab. Labetalol 100 mg - 1 tablet BD (twice daily after meals)\n2. Tab. Calcium 500mg + Vit D3 - 1 tablet BD\n3. Cap. Iron Folic Acid (IFA) - Continue daily at 10 AM",
+        dietary_lifestyle_advice="Strict left-lateral bed rest. Restrict dietary raw salt (no pickles, papad). Consume 2.5 to 3 liters of water. Watch for epigastric pain or persistent headache.",
+        next_followup_date="Repeat BP & Urine Protein at PHC in 48 hours (or immediate SOS emergency visit)",
+        meeting_room_id="esan-room-4019",
+        created_at=datetime.utcnow() - timedelta(days=2),
+        completed_at=datetime.utcnow() - timedelta(days=2, hours=-1)
+    )
+
+    # Seed a completed routine teleconsultation record for Normal Mother Ananya Sharma (m1)
+    cons2 = ESanjeevaniConsultation(
+        token_number="ESAN-2026-2184",
+        mother_id=m1.id,
+        doctor_id=doc3.id,
+        consultation_type="INSTANT_OPD",
+        status="COMPLETED",
+        patient_chief_complaint="Review of 20-week Anomaly Ultrasound Scan & advice on leg cramps during night.",
+        gestational_age_weeks=20,
+        clinical_summary="Primigravida (Week 24 now). BP 118/76 mmHg, Hb 11.5 g/dL. All baseline parameters normal.",
+        doctor_diagnosis="Healthy Singleton Intrauterine Pregnancy. Mild physiological nocturnal calf cramps.",
+        doctor_notes="Level-II anomaly ultrasound scan reviewed - normal fetal anatomy and active movements. Reassured mother regarding physiological leg cramps.",
+        prescription_medications="1. Continue Tab. Iron Folic Acid (IFA) 1 tab daily with citrus water\n2. Tab. Calcium Carbonate 500mg 1 tab OD after dinner with warm milk\n3. Gentle calf muscle stretching before sleep",
+        dietary_lifestyle_advice="Include bananas, tender coconut water, and sesame seeds for potassium and magnesium. Stay well hydrated.",
+        next_followup_date="Next routine checkup on PMSMA 9th at Gopanpally Sub-Center.",
+        meeting_room_id="esan-room-2184",
+        created_at=datetime.utcnow() - timedelta(days=7),
+        completed_at=datetime.utcnow() - timedelta(days=7, hours=-1)
+    )
+    db.add_all([cons1, cons2])
 
     db.commit()
     db.close()

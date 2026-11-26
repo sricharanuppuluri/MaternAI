@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import engine, Base
-from .routes import mothers, asha, visits, emergency, chat
+from .routes import mothers, asha, visits, emergency, chat, esanjeevani
 
 # Create tables
 Base.metadata.create_all(bind=engine)
@@ -27,6 +27,7 @@ app.include_router(asha.router)
 app.include_router(visits.router)
 app.include_router(emergency.router)
 app.include_router(chat.router)
+app.include_router(esanjeevani.router)
 
 @app.get("/")
 def root():
@@ -37,6 +38,18 @@ def root():
         "docs": "/docs"
     }
 
-@app.get("/api/health")
-def health_check():
-    return {"status": "healthy"}
+import os
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+PRESENTATION_PATH = Path(r"C:\Users\sri charan uppuluri\Downloads\MaternAI_Mini_Project_Presentation.pptx")
+
+@app.get("/download/presentation")
+def download_presentation():
+    if PRESENTATION_PATH.exists():
+        return FileResponse(
+            path=str(PRESENTATION_PATH),
+            filename="MaternAI_Mini_Project_Presentation.pptx",
+            media_type="application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        )
+    return {"error": "Presentation file not found"}

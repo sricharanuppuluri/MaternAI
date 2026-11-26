@@ -159,3 +159,69 @@ class DailyDietLogResponse(BaseModel):
     class Config:
         from_attributes = True
 
+# eSanjeevani Teleconsultation Schemas
+class ESanjeevaniDoctorBase(BaseModel):
+    name: str
+    qualification: str
+    specialty: str
+    registration_no: Optional[str] = "MCI-48192-MOHFW"
+    hospital_hub: Optional[str] = "District Telemedicine Hub & Maternity Center"
+    languages: Optional[str] = "Hindi, English"
+    rating: Optional[float] = 4.9
+    experience_years: Optional[int] = 12
+    is_online: Optional[bool] = True
+    status: Optional[str] = "AVAILABLE"
+    active_queue_count: Optional[int] = 1
+    avatar_initials: Optional[str] = "DR"
+    consultations_completed: Optional[int] = 1250
+
+class ESanjeevaniDoctorCreate(ESanjeevaniDoctorBase):
+    pass
+
+class ESanjeevaniDoctorResponse(ESanjeevaniDoctorBase):
+    id: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+class ESanjeevaniConsultationCreate(BaseModel):
+    mother_id: int
+    doctor_id: Optional[int] = None
+    consultation_type: Optional[str] = "INSTANT_OPD"
+    patient_chief_complaint: Optional[str] = ""
+    gestational_age_weeks: Optional[int] = 24
+    clinical_summary: Optional[str] = ""
+    scheduled_at: Optional[str] = ""
+
+class ESanjeevaniConsultationComplete(BaseModel):
+    doctor_diagnosis: Optional[str] = ""
+    doctor_notes: Optional[str] = ""
+    prescription_medications: Optional[str] = ""
+    dietary_lifestyle_advice: Optional[str] = ""
+    next_followup_date: Optional[str] = ""
+
+class ESanjeevaniConsultationResponse(BaseModel):
+    id: int
+    token_number: str
+    mother_id: int
+    doctor_id: Optional[int] = None
+    consultation_type: str
+    status: str
+    patient_chief_complaint: Optional[str] = ""
+    gestational_age_weeks: int
+    clinical_summary: Optional[str] = ""
+    doctor_diagnosis: Optional[str] = ""
+    doctor_notes: Optional[str] = ""
+    prescription_medications: Optional[str] = ""
+    dietary_lifestyle_advice: Optional[str] = ""
+    next_followup_date: Optional[str] = ""
+    meeting_room_id: Optional[str] = ""
+    scheduled_at: Optional[str] = ""
+    created_at: datetime
+    completed_at: Optional[datetime] = None
+    doctor: Optional[ESanjeevaniDoctorResponse] = None
+
+    class Config:
+        from_attributes = True
+

@@ -121,7 +121,31 @@ export const translations = {
     liveAlertsFeed: "Live Emergency & Risk Alerts",
     acknowledge: "Acknowledge",
     resolve: "Mark Resolved",
-    noAlerts: "No active emergency alerts at this time."
+    noAlerts: "No active emergency alerts at this time.",
+
+    // eSanjeevani Teleconsultation
+    esanjeevaniTitle: "eSanjeevani OPD Teleconsultation",
+    esanjeevaniSub: "National Telemedicine Service (MoHFW) — Direct Video & Audio Consultation with Specialist Gynecologists",
+    esanjeevaniTag: "MoHFW Govt. Certified",
+    consultGynecologistNow: "Consult Gynecologist Now",
+    scheduleAppointment: "Book Future Slot",
+    consultationHistory: "Past Prescriptions & History",
+    availableGynecologists: "On-Duty Specialist Gynecologists",
+    availableOnline: "Online & Available",
+    inCall: "In Consultation",
+    queueWait: "patients in queue",
+    connectInstantVideo: "Connect Live Video Call",
+    connectAudioOnly: "Connect Audio (Rural 2G/3G)",
+    consultReason: "Reason for Consultation",
+    clinicalSummaryAttached: "MaternAI Clinical MCP Card Attached Automatically",
+    generatingToken: "Generating eSanjeevani Token...",
+    joinQueue: "Join Teleconsultation Queue",
+    inQueueNotice: "You are currently in the eSanjeevani OPD waiting queue.",
+    estimatedWait: "Estimated Wait Time",
+    tokenNumberText: "Token Number",
+    openOfficialPortal: "Official eSanjeevani Portal",
+    nationalHelpline: "National Teleconsultation Helpline 1075",
+    maternalHelpline: "Maternal Helpline 104"
   },
   hi: {
     brand: "MaternAI (मातृ-एआई)",
@@ -245,6 +269,30 @@ export const translations = {
     liveAlertsFeed: "सक्रिय आपातकालीन अलर्ट",
     acknowledge: "स्वीकार करें",
     resolve: "निपटाया गया चिह्नित करें",
-    noAlerts: "फिलहाल कोई सक्रिय आपातकालीन अलर्ट नहीं है।"
+    noAlerts: "फिलहाल कोई सक्रिय आपातकालीन अलर्ट नहीं है।",
+
+    // eSanjeevani Teleconsultation
+    esanjeevaniTitle: "ई-संजीवनी टेली-परामर्श केंद्र",
+    esanjeevaniSub: "राष्ट्रीय टेलीमेडिसिन सेवा (स्वास्थ्य मंत्रालय) — विशेषज्ञ स्त्री रोग विशेषज्ञों से सीधा वीडियो व ऑडियो परामर्श",
+    esanjeevaniTag: "भारत सरकार स्वास्थ्य मंत्रालय प्रमाणित",
+    consultGynecologistNow: "स्त्री रोग विशेषज्ञ से तुरंत जुड़ें",
+    scheduleAppointment: "भविष्य की तारीख बुक करें",
+    consultationHistory: "परामर्श इतिहास व डिजिटल पर्चे",
+    availableGynecologists: "ड्यूटी पर उपलब्ध विशेषज्ञ स्त्री रोग विशेषज्ञ",
+    availableOnline: "ऑनलाइन व उपलब्ध",
+    inCall: "परामर्श जारी है",
+    queueWait: "मरीज प्रतीक्षा में",
+    connectInstantVideo: "लाइव वीडियो कॉल शुरू करें",
+    connectAudioOnly: "ऑडियो कॉल (कम इंटरनेट 2G/3G)",
+    consultReason: "परामर्श का कारण",
+    clinicalSummaryAttached: "मातृ-एआई स्वास्थ्य कार्ड व जांच रिपोर्ट स्वतः संलग्न",
+    generatingToken: "ई-संजीवनी टोकन बन रहा है...",
+    joinQueue: "टेली-परामर्श कतार में शामिल हों",
+    inQueueNotice: "आप ई-संजीवनी ओपीडी प्रतीक्षा सूची में हैं।",
+    estimatedWait: "अनुमानित प्रतीक्षा समय",
+    tokenNumberText: "टोकन संख्या",
+    openOfficialPortal: "आधिकारिक ई-संजीवनी पोर्टल",
+    nationalHelpline: "राष्ट्रीय हेल्पलाइन 1075",
+    maternalHelpline: "मातृ स्वास्थ्य हेल्पलाइन 104"
   }
 };

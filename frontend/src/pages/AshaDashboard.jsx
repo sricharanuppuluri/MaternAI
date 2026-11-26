@@ -4,7 +4,7 @@ import {
   Plus, Search, Stethoscope, Phone, BellRing, Check, Clock, Volume2, VolumeX,
   FileText, ArrowUpDown, MapPin, Activity, HeartPulse, 
   Sparkles, CheckCircle2, ChevronRight, Info, AlertCircle, RefreshCw, Pill,
-  Award, Printer, Baby as BabyIcon, Wifi, WifiOff, Utensils
+  Award, Printer, Baby as BabyIcon, Wifi, WifiOff, Utensils, Video
 } from 'lucide-react';
 import { translations } from '../translations/translations';
 import RiskBadge from '../components/RiskBadge';
@@ -15,6 +15,7 @@ import AshaIncentivesTab from '../components/AshaIncentivesTab';
 import MCPCardModal from '../components/MCPCardModal';
 import NewbornTrackerModal from '../components/NewbornTrackerModal';
 import XAIFactorVisualizer from '../components/XAIFactorVisualizer';
+import ESanjeevaniPortal from '../components/ESanjeevaniPortal';
 import { fetchAshaDashboard, fetchEmergencyAlerts, acknowledgeAlert, resolveAlert } from '../services/api';
 import { playEmergencyAlarm, stopEmergencyAlarm } from '../services/sound';
 import { isOnline, subscribeNetworkEvents } from '../services/offlineSync';
@@ -30,6 +31,7 @@ export default function AshaDashboard({ lang = 'en', onOpenSOS, currentUser }) {
   const [selectedMotherForMCP, setSelectedMotherForMCP] = useState(null);
   const [selectedMotherForNewborn, setSelectedMotherForNewborn] = useState(null);
   const [selectedMotherForXAI, setSelectedMotherForXAI] = useState(null);
+  const [selectedMotherForESanjeevani, setSelectedMotherForESanjeevani] = useState(null);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [activeWorkspaceTab, setActiveWorkspaceTabState] = useState(() => {
     try {
@@ -524,6 +526,17 @@ export default function AshaDashboard({ lang = 'en', onOpenSOS, currentUser }) {
           <Award size={17} />
           <span>{lang === 'hi' ? 'सरकारी प्रोत्साहन एवं जेएसवाई' : 'Govt Incentives & JSY'}</span>
         </button>
+
+        <button 
+          className={`nav-tab-pill ${activeWorkspaceTab === 'esanjeevani' ? 'active emerald' : ''}`}
+          onClick={() => setActiveWorkspaceTab('esanjeevani')}
+        >
+          <Video size={17} color="#059669" />
+          <span>{lang === 'hi' ? 'ई-संजीवनी टेली-रेफरल' : 'eSanjeevani Tele-Hub'}</span>
+          <span style={{ fontSize: '0.68rem', background: '#059669', color: 'white', padding: '1px 6px', borderRadius: '9999px', fontWeight: '800' }}>
+            MoHFW
+          </span>
+        </button>
       </div>
 
       {/* TAB 1: Maternal Caseload & Triage */}
@@ -762,6 +775,15 @@ export default function AshaDashboard({ lang = 'en', onOpenSOS, currentUser }) {
                             >
                               <BabyIcon size={13} color="#1d4ed8" />
                               <span>{lang === 'hi' ? 'शिशु' : 'Newborn'}</span>
+                            </button>
+                            <button
+                              className="btn"
+                              style={{ background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', fontSize: '0.76rem', padding: '0.35rem 0.6rem', display: 'inline-flex', alignItems: 'center', gap: '0.25rem', cursor: 'pointer', borderRadius: '8px', fontWeight: '700' }}
+                              onClick={() => setSelectedMotherForESanjeevani(m)}
+                              title="Connect with Specialist Gynecologist via eSanjeevani Teleconsultation"
+                            >
+                              <Video size={13} color="#059669" />
+                              <span>{lang === 'hi' ? 'ई-संजीवनी' : 'eSanjeevani'}</span>
                             </button>
                           </div>
                         </td>
@@ -1016,6 +1038,67 @@ export default function AshaDashboard({ lang = 'en', onOpenSOS, currentUser }) {
         <AshaIncentivesTab ashaWorker={dashboardData?.asha_worker} lang={lang} />
       )}
 
+      {/* TAB 6: eSanjeevani Assisted Tele-Referral Hub */}
+      {activeWorkspaceTab === 'esanjeevani' && (
+        <div style={{ marginTop: '0.5rem' }}>
+          <div style={{
+            background: '#ecfdf5',
+            border: '1px solid #a7f3d0',
+            borderRadius: '14px',
+            padding: '0.85rem 1.25rem',
+            marginBottom: '1rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.75rem'
+          }}>
+            <div>
+              <strong style={{ color: '#065f46', fontSize: '0.92rem' }}>
+                {lang === 'hi' ? "आशा-सहायता प्राप्त ई-संजीवनी टेली-रेफरल केंद्र (AB-HWC)" : "ASHA-Assisted eSanjeevani Teleconsultation Desk (AB-HWC)"}
+              </strong>
+              <div style={{ color: '#047857', fontSize: '0.78rem', marginTop: '2px' }}>
+                Facilitating direct specialist OB-GYN consultations for rural pregnant women without personal smartphones
+              </div>
+            </div>
+            {dashboardData?.mothers && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: '700', color: '#065f46' }}>Select Patient:</span>
+                <select
+                  value={selectedMotherForESanjeevani?.id || dashboardData.mothers[0]?.id}
+                  onChange={(e) => {
+                    const found = dashboardData.mothers.find(m => m.id === parseInt(e.target.value));
+                    setSelectedMotherForESanjeevani(found);
+                  }}
+                  style={{
+                    padding: '0.4rem 0.75rem',
+                    borderRadius: '8px',
+                    border: '1px solid #a7f3d0',
+                    fontSize: '0.82rem',
+                    fontWeight: '700',
+                    background: 'white',
+                    color: '#065f46',
+                    outline: 'none'
+                  }}
+                >
+                  {dashboardData.mothers.map(m => (
+                    <option key={m.id} value={m.id}>
+                      {m.name} (W{m.gestational_weeks || 24} - {m.risk_level})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+
+          <ESanjeevaniPortal
+            activeMother={selectedMotherForESanjeevani || dashboardData?.mothers?.[0]}
+            lang={lang}
+            onOpenSOS={onOpenSOS}
+          />
+        </div>
+      )}
+
       {/* ANC Visit Modal */}
       <ANCVisitModal
         isOpen={!!selectedMotherForVisit}
@@ -1071,6 +1154,39 @@ export default function AshaDashboard({ lang = 'en', onOpenSOS, currentUser }) {
         motherName={selectedMotherForXAI?.name}
         lang={lang}
       />
+
+      {/* Facilitated eSanjeevani Modal if mother clicked from caseload table */}
+      {selectedMotherForESanjeevani && activeWorkspaceTab !== 'esanjeevani' && (
+        <div className="modal-overlay" onClick={() => setSelectedMotherForESanjeevani(null)}>
+          <div
+            className="modal-container"
+            style={{ maxWidth: '1080px', maxHeight: '90vh', overflowY: 'auto', background: '#f8fafc' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Video size={20} color="#059669" />
+                <h3 style={{ fontSize: '1.2rem', color: '#0f172a', fontWeight: '800' }}>
+                  {lang === 'hi' ? `ई-संजीवनी टेली-परामर्श: ${selectedMotherForESanjeevani.name}` : `eSanjeevani Teleconsultation: ${selectedMotherForESanjeevani.name}`}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedMotherForESanjeevani(null)}
+                style={{ background: '#e2e8f0', border: 'none', borderRadius: '8px', padding: '4px 10px', cursor: 'pointer', color: '#475569', fontWeight: '700', fontSize: '0.8rem' }}
+              >
+                ✕ Close
+              </button>
+            </div>
+
+            <ESanjeevaniPortal
+              activeMother={selectedMotherForESanjeevani}
+              lang={lang}
+              onOpenSOS={onOpenSOS}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
